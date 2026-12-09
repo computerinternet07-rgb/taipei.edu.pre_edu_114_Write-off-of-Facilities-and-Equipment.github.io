@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#11253d">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; frame-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'">
+  <title>準公共幼兒園設施設備補助｜臺北市政府教育局</title>
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="preconnect" href="https://script.googleusercontent.com">
+  <link rel="stylesheet" href="./styles.css?v=10">
+  <script src="./config.js" defer></script>
+  <script src="./app.js?v=10" defer></script>
+</head>
+<body>
+  <a class="skip" href="#school-lookup">跳至園所查詢</a>
+  <div class="demo-banner" id="demo-banner" hidden></div>
+
+  <header class="masthead" id="page-top" tabindex="-1">
+    <div class="wrap masthead-inner">
+      <p class="agency">
+        <strong>臺北市政府教育局</strong>
+        <span>學前教育科</span>
+      </p>
+      <button class="size-toggle" id="size-toggle" type="button" aria-pressed="false">放大文字</button>
+    </div>
+    <div class="wrap hero">
+      <h1><span class="program-year" id="program-year"></span><span id="program-title">準公共幼兒園設施設備補助</span></h1>
+    </div>
+  </header>
+
+  <main class="wrap main-content">
+    <noscript><p class="service-message">請<a href="?openExternalBrowser=1">在瀏覽器開啟</a>並啟用 JavaScript，即可查詢進度。</p></noscript>
+
+    <div class="bulletin">
+      <details class="info-panel">
+        <summary>公告與寄件說明<span class="chevron down" aria-hidden="true"></span></summary>
+        <div class="info-body">
+          <div id="notices" aria-busy="true">
+            <p class="muted">正在讀取公告…</p>
+          </div>
+          <p class="mailing-notice" id="mailing-notice" hidden></p>
+        </div>
+      </details>
+      <details class="info-panel">
+        <summary>聯絡承辦人<span class="chevron down" aria-hidden="true"></span></summary>
+        <div class="info-body" id="contacts" aria-busy="true">
+          <p class="muted">正在讀取聯絡資訊…</p>
+        </div>
+      </details>
+    </div>
+
+    <section class="lookup" id="school-lookup" aria-labelledby="lookup-title" tabindex="-1">
+      <h2 id="lookup-title">園所進度查詢</h2>
+      <form class="search-panel" id="search-form" role="search" aria-label="以園所統一編號查詢" novalidate>
+        <label for="tax-id">園所統一編號</label>
+        <div class="search-controls">
+          <input type="search" id="tax-id" name="taxId" inputmode="numeric" enterkeyhint="search" maxlength="32"
+            autocomplete="off" autocapitalize="off" spellcheck="false" required
+            aria-describedby="search-hint field-message">
+          <button type="submit" class="primary-button" id="search-button">查詢進度</button>
+          <button type="button" class="secondary-button" id="clear-button" disabled>清除</button>
+        </div>
+        <p class="hint" id="search-hint">輸入 8 碼，開頭的 0 也要輸入。</p>
+        <p class="field-message" id="field-message" role="alert" hidden></p>
+      </form>
+
+      <div class="service-message" id="service-message" hidden>
+        <p id="service-text" role="status"></p>
+        <button class="secondary-button" type="button" id="reload-button" hidden>重新連線</button>
+      </div>
+
+      <p class="search-status" id="search-status" role="status" aria-atomic="true"></p>
+      <button class="secondary-button search-retry" type="button" id="search-retry" hidden>重試查詢</button>
+
+      <aside class="browser-help" id="browser-help" aria-label="瀏覽器開啟方式" hidden>
+        <p>若 LINE 裡開啟有問題，可改用裝置的瀏覽器。</p>
+        <div class="browser-help-actions">
+          <a class="navigation-link" id="browser-open" href="?openExternalBrowser=1">在瀏覽器開啟</a>
+          <button class="secondary-button" id="browser-copy" type="button">複製查詢網址</button>
+        </div>
+        <input type="url" id="browser-url" aria-label="查詢網址" dir="ltr" readonly hidden>
+        <p class="browser-copy-status" id="browser-copy-status" role="status" aria-atomic="true"></p>
+      </aside>
+
+      <section class="results" id="results" aria-labelledby="results-title" hidden>
+        <div class="results-heading">
+          <h3 id="results-title" tabindex="-1">查詢結果</h3>
+          <a class="navigation-link" id="search-again" href="#school-lookup">回到查詢</a>
+        </div>
+        <ul class="result-list" id="result-list" role="list"></ul>
+        <p class="read-at" id="read-at" hidden></p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="wrap page-footer">
+    <a class="navigation-link" id="back-to-top" href="#page-top">
+      <span class="chevron up" aria-hidden="true"></span>回到頂端
+    </a>
+  </footer>
+
+  <dialog class="demo-file" id="demo-file" aria-labelledby="demo-file-title" aria-describedby="demo-file-hint">
+    <div class="demo-file-heading">
+      <h2 id="demo-file-title"></h2>
+      <button class="secondary-button" type="button" id="close-demo-file">關閉</button>
+    </div>
+    <p class="demo-file-hint" id="demo-file-hint">此文件僅供操作示範。</p>
+    <p class="demo-file-body" id="demo-file-body"></p>
+  </dialog>
+  <iframe id="data-transport" src="./transport.html?v=10" sandbox="allow-scripts" title="補助公告資料連線" hidden></iframe>
+</body>
+</html>
